@@ -2,6 +2,9 @@ package studyCase;
 import java.awt.Color;
 import java.awt.Container;
 import javax.swing.JFrame;
+
+import motor_de_fisica.Colision;
+
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.KeyListener;
@@ -46,7 +49,6 @@ public class Window extends JFrame{
 				else if(Lienzo.animando == false) Lienzo.reiniciar();
 				}
 		});
-		
 
 	}
 	public static void main(String[] args) {
