@@ -7,5 +7,10 @@ public class Colision{
 		//Verifico si hay espacios entre hitboxes, si no hay dara true
 		return superPoneX && superPoneY;
 	}
-	
+	public static boolean estadoColisionLat(Objeto a, Objeto b) {
+		if(!(estadoColision(a,b))) {
+			return false;
+		}
+		return a.getAbajo() > b.getArriba()+10;
+	}
 }

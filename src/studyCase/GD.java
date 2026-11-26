@@ -10,14 +10,13 @@ import motor_de_fisica.*;
 
 
 public class GD extends JPanel{
-	private BufferedImage imgFondo,imgCubo,imgPiso, imgPincho;
+	private BufferedImage imgFondo,imgCubo,imgPiso, imgPincho, imgBlock;
 	protected Jugador cube = new Jugador(250,350,80);
-	private Obstaculo piso[] = {
-			new Obstaculo(0,410,1200,2)
-	};
-	private Obstaculo pincho[] = {
-			new Obstaculo(800, 390, 5,10)
-	};
+	private double theta=0;
+	private Level level1 = new Level(1);
+	private Obstaculo[] pincho = level1.spike;
+	private Obstaculo[] piso = level1.floor;
+	private Obstaculo[] block = level1.block;
 	public boolean animando = true;
 	public Musica musica;
 	private Formas forma = Formas.CUBO;
@@ -45,9 +44,19 @@ public class GD extends JPanel{
 			
 		g.drawImage(imgFondo, fondoX,0,1200,650,null);
 		g.drawImage(imgFondo, fondoX + 1200,0,1200,650,null);
-		g.drawImage(imgCubo, (int)cube.x,(int)cube.y,80,80,null);
+		//g.drawImage(imgCubo, (int)cube.x,(int)cube.y,80,80,null);
+		Graphics2D g2D = (Graphics2D) g.create();
+		g2D.rotate(Math.toRadians(theta), cube.x+40,cube.y+40);
+		g2D.drawImage(imgCubo, (int)cube.x,(int)cube.y,80,80,null);
+		g2D.dispose();
 		for(Objeto p : pincho) {
 			g.drawImage(imgPincho, (int)p.x-15, (int)p.y-20, 40,40,null );
+		}
+		for(Objeto p : block) {
+			g.setColor(Color.BLACK);
+			g.fillRect((int)p.x, (int)p.y-5, 40, 40);
+			g.setColor(Color.WHITE);
+		    g.drawRect((int)p.x, (int)p.y-5, 40, 40);
 		}
 		
 		if(forma == Formas.CUBO || forma == Formas.ROBOT) {
@@ -70,6 +79,12 @@ public class GD extends JPanel{
 		for(Objeto p : pincho) {
 			p.x -= velocidadFondo;
 		}
+		for(Objeto p : block) {
+			p.x -= velocidadFondo;
+		}
+		for(int i = 1; i<piso.length ; i++) {
+			piso[i].x -= velocidadFondo;
+		}
 	}
 	//Aqui va la fisica del juego
 	public void update() {
@@ -78,7 +93,11 @@ public class GD extends JPanel{
 			if(Colision.estadoColision(cube, p) && cube.Vy > 0) {
 				cube.Vy = 0;
 				cube.y = p.getArriba() - 60;
+				theta = Math.round(theta/90)*90;
 				break;
+			}
+			else {
+				theta += 1.25;
 			}
 		}
 		for(Objeto p: pincho) {
@@ -89,6 +108,12 @@ public class GD extends JPanel{
 				if (musica != null) {
 					musica.detener();
 				}
+			}
+		}
+		for(Objeto p : block) {
+			if(Colision.estadoColisionLat(cube, p)) {
+				animando = false;
+				musica.detener();
 			}
 		}
 		
@@ -111,10 +136,10 @@ public class GD extends JPanel{
 		cube.y = 350;
 		fondoX = 0;
 		animando = true;
-		pincho = new Obstaculo[] {
-				new Obstaculo(800, 390, 5,10)
-		};
-
+		Level level1 = new Level(1);
+		pincho = level1.spike;
+		piso = level1.floor;
+		block = level1.block;
 		//Reiniciar la musica cuando comienza otra partida
 		if (musica != null) {
 			musica.reproducir();
