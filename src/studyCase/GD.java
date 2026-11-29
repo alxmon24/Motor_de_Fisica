@@ -22,6 +22,7 @@ public class GD extends JPanel{
 	private Formas forma = Formas.CUBO;
 	private int fondoX = 0;
 	private int velocidadFondo = 6;
+	boolean inFloor = true;
 	
 	public GD() {
 		try {
@@ -50,9 +51,11 @@ public class GD extends JPanel{
 		g2D.drawImage(imgCubo, (int)cube.x,(int)cube.y,80,80,null);
 		g2D.dispose();
 		for(Objeto p : pincho) {
+			if(p.x < -50 && p.x >1250) continue;
 			g.drawImage(imgPincho, (int)p.x-15, (int)p.y-20, 40,40,null );
 		}
 		for(Objeto p : block) {
+			if(p.x < -50 && p.x >1250) continue;
 			g.setColor(Color.BLACK);
 			g.fillRect((int)p.x, (int)p.y-5, 40, 40);
 			g.setColor(Color.WHITE);
@@ -90,14 +93,16 @@ public class GD extends JPanel{
 	public void update() {
 		cube.actualizarFisica(0.50);
 		for(Objeto p : piso) {
-			if(Colision.estadoColision(cube, p) && cube.Vy > 0) {
+			if(Colision.estadoColision(cube, p) && cube.Vy >= 0) {
 				cube.Vy = 0;
 				cube.y = p.getArriba() - 60;
 				theta = Math.round(theta/90)*90;
+				inFloor = true;
 				break;
 			}
 			else {
 				theta += 1.25;
+				inFloor = false;
 			}
 		}
 		for(Objeto p: pincho) {

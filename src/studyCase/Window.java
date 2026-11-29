@@ -33,7 +33,7 @@ public class Window extends JFrame{
 			@Override
 			public void mousePressed(MouseEvent e) {
 				
-				if(Lienzo.cube.Vy == 0) {Lienzo.cube.saltar();}
+				if(Lienzo.cube.Vy == 0 && Lienzo.inFloor) {Lienzo.cube.saltar();}
 				else if(Lienzo.animando == false) {
 					Lienzo.reiniciar();
 				}
