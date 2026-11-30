@@ -3,10 +3,10 @@ import java.awt.Container;
 import javax.swing.JFrame;
 
 public class Window extends JFrame {
-    private Game game = new Game();
+    private BowGame game = new BowGame();
     public Window() {
-        super("Bowmasters");
 
+        super("Bowmasters");
         setSize(1200, 650);
         setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
@@ -17,6 +17,7 @@ public class Window extends JFrame {
 
         setVisible(true);
 
+        // Iniciar el videojuego
         game.startAnimation();
     }
 
@@ -24,4 +25,3 @@ public class Window extends JFrame {
         new Window();
     }
 }
-
