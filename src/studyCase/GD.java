@@ -22,7 +22,7 @@ public class GD extends JPanel{
 	private Formas forma = Formas.CUBO;
 	private int fondoX = 0;
 	private int velocidadFondo = 6;
-	
+	public boolean inFloor = true;
 	public GD() {
 		try {
 			System.out.println("Cargando Imagenes");
@@ -94,9 +94,11 @@ public class GD extends JPanel{
 				cube.Vy = 0;
 				cube.y = p.getArriba() - 60;
 				theta = Math.round(theta/90)*90;
+				inFloor = true;
 				break;
 			}
 			else {
+				inFloor = false;
 				theta += 1.25;
 			}
 		}

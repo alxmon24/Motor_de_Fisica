@@ -1,5 +1,6 @@
 package studyCase;
 import java.awt.Color;
+import motor_de_fisica.*;
 import java.awt.Container;
 import javax.swing.JFrame;
 
@@ -43,7 +44,7 @@ public class Window extends JFrame{
 			@Override
 			public void keyPressed(KeyEvent e) {
 				int code = e.getKeyCode();
-				if(code == KeyEvent.VK_SPACE && Lienzo.cube.Vy == 0) {
+				if(code == KeyEvent.VK_SPACE && Lienzo.cube.Vy == 0 && Lienzo.inFloor) {
 					Lienzo.cube.saltar();
 					}
 				else if(Lienzo.animando == false) Lienzo.reiniciar();
