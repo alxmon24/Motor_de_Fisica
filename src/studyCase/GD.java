@@ -22,7 +22,7 @@ public class GD extends JPanel{
 	private Formas forma = Formas.CUBO;
 	private int fondoX = 0;
 	private int velocidadFondo = 6;
-	boolean inFloor = true;
+	public boolean inFloor = true;
 	
 	public GD() {
 		try {

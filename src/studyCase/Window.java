@@ -22,7 +22,7 @@ public class Window extends JFrame{
 		c.add(Lienzo);
 		setVisible(true);
 
-		//Iniciar la musica del videojuego
+		//la musica
 		Musica musica = new Musica();
 		Lienzo.musica = musica;
 		musica.reproducir();
