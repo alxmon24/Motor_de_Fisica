@@ -18,11 +18,11 @@ public class BowGame extends JPanel {
     private BufferedImage arrowImage;
 
     // Personajes
-    private Personaje player = new Personaje(100, 350, 80, 120);
-    private Personaje enemy = new Personaje(950, 350, 80, 120);
+    private Personaje player = new Personaje(100, 360, 110, 150);
+    private Personaje enemy = new Personaje(950, 360, 110, 150);
 
     // Proyectil
-    private Projectile arrow = new Projectile(210, 390);
+    private Projectile arrow = new Projectile(170, 405);
 
     // Posicion inicial del mouse
     private int startX;
@@ -71,9 +71,9 @@ public class BowGame extends JPanel {
                         velocityY = -40;
                     }
 
-                    // Colocar la flecha junto al jugador
-                    arrow.x = 210;
-                    arrow.y = 390;
+                    // Colocar la flecha cerca del jugador
+                    arrow.x = player.x + 70;
+                    arrow.y = player.y + 45;
 
                     // Lanzar la flecha
                     arrow.launch(velocityX, velocityY);
@@ -82,7 +82,7 @@ public class BowGame extends JPanel {
         });
     }
 
-    // Cargar una imagen
+    // Cargar imagenes
     public BufferedImage loadImage(String name) {
 
         String path = "src/images/bowmasters/" + name;
@@ -129,10 +129,10 @@ public class BowGame extends JPanel {
         if (playerImage != null) {
             g.drawImage(playerImage,
                 (int)player.x, (int)player.y,
-                80, 120, null);
+                110, 150, null);
         } else {
             g.setColor(Color.RED);
-            g.fillRect((int)player.x, (int)player.y, 80, 120);
+            g.fillRect((int)player.x, (int)player.y, 110, 150);
         }
 
         // Enemigo
@@ -141,10 +141,10 @@ public class BowGame extends JPanel {
             if (enemyImage != null) {
                 g.drawImage(enemyImage,
                     (int)enemy.x, (int)enemy.y,
-                    80, 120, null);
+                    110, 150, null);
             } else {
                 g.setColor(Color.BLUE);
-                g.fillRect((int)enemy.x, (int)enemy.y, 80, 120);
+                g.fillRect((int)enemy.x, (int)enemy.y, 110, 150);
             }
         }
 
@@ -187,7 +187,7 @@ public class BowGame extends JPanel {
             }
 
             // Detectar si la flecha toca el suelo
-            if (arrow.y >= 470) {
+            if (arrow.y >= 490) {
                 arrow.stop();
             }
 
