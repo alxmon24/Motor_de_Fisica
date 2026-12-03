@@ -23,7 +23,7 @@ public class GD extends JPanel{
 	private int fondoX = 0;
 	private int velocidadFondo = 6;
 	public boolean inFloor = true;
-	
+
 	public GD() {
 		try {
 			System.out.println("Cargando Imagenes");
@@ -101,6 +101,7 @@ public class GD extends JPanel{
 				break;
 			}
 			else {
+				inFloor = false;
 				theta += 1.25;
 				inFloor = false;
 			}
